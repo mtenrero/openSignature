@@ -24,7 +24,10 @@ test.describe('Contract editor (responsive)', () => {
     await expect(editor).toBeVisible()
     await editor.click()
     await page.keyboard.type('Acuerdo entre las partes')
-    await page.keyboard.press('ControlOrMeta+A')
+    // Triple-click selects the paragraph on every platform. A Ctrl/Cmd+A shortcut depends
+    // on whether ProseMirror sees an Apple platform (the mobile project spoofs an iPhone UA),
+    // which made this fail on Linux CI.
+    await editor.click({ clickCount: 3 })
     await page.getByRole('button', { name: 'Negrita' }).click()
     await expect(editor.locator('strong')).toContainText('Acuerdo entre las partes')
     await expect(page.getByRole('button', { name: 'Negrita' })).toHaveAttribute('aria-pressed', 'true')
