@@ -33,7 +33,7 @@ describe('middleware public API allowlist', () => {
   beforeAll(() => {
     jest.isolateModules(() => {
       jest.doMock('@/lib/auth/config', () => ({ auth: (fn: any) => fn }))
-      middleware = require('@/middleware').default
+      middleware = require('@/proxy').default
     })
   })
   const call = (p: string, headers: Record<string, string> = {}) => {
@@ -99,7 +99,7 @@ describe('GET /api/oauth/client-mapping internal key check', () => {
   const get = (auth?: string) =>
     clientMapping(
       buildRequest({ url: 'http://localhost:3000/api/oauth/client-mapping/c1', headers: auth ? { authorization: auth } : {} }) as any,
-      { params: { clientId: 'c1' } }
+      { params: Promise.resolve({ clientId: 'c1' }) }
     )
 
   it('fails closed (401) when INTERNAL_API_KEY is empty, even without a header', async () => {

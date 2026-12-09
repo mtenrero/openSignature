@@ -18,7 +18,7 @@ function isValidBearer(header: string | null, key: string): boolean {
  */
 export async function GET(
   request: NextRequest,
-  { params }: { params: { clientId: string } }
+  { params }: { params: Promise<{ clientId: string }> }
 ) {
   try {
     // Verificar que la petición viene de Auth0 (opcional: validar con API key interna)
@@ -30,7 +30,7 @@ export async function GET(
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const clientId = params.clientId
+    const { clientId } = await params
 
     // Buscar el mapeo en la base de datos
     const db = await getDatabase()

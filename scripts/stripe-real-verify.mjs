@@ -151,7 +151,7 @@ async function main() {
     STRIPE_WEBHOOK_SECRET: whsec,
     DISABLE_SEPA: 'true', // card-only keeps the topup session simple/deterministic
   }
-  server = spawn('npx', ['next', 'dev', '-p', String(PORT)], { cwd: ROOT, env, stdio: 'pipe' })
+  server = spawn('npx', ['next', 'dev', '--webpack', '-p', String(PORT)], { cwd: ROOT, env, stdio: 'pipe' })
   server.stdout.on('data', (d) => process.stdout.write(`[next] ${d}`))
   server.stderr.on('data', (d) => process.stderr.write(`[next] ${d}`))
   log('waiting for next dev…')

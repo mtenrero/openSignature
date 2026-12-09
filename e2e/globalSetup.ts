@@ -176,7 +176,7 @@ export default async function globalSetup() {
     ]),
   }
 
-  const child: ChildProcess = spawn('npx', ['next', 'dev', '-p', String(port)], {
+  const child: ChildProcess = spawn('npx', ['next', 'dev', '--webpack', '-p', String(port)], {
     cwd: path.resolve(__dirname, '..'),
     env,
     stdio: 'pipe',

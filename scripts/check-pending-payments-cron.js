@@ -7,10 +7,10 @@
  * the status of pending SEPA payments and update them accordingly.
  *
  * Add to crontab with:
- * 0 */6 * * * cd /path/to/project && node scripts/check-pending-payments-cron.js
+ * 0 0-23/6 * * * cd /path/to/project && node scripts/check-pending-payments-cron.js
  *
  * Or every 4 hours:
- * 0 */4 * * * cd /path/to/project && node scripts/check-pending-payments-cron.js
+ * 0 0-23/4 * * * cd /path/to/project && node scripts/check-pending-payments-cron.js
  */
 
 const fetch = require('node-fetch')

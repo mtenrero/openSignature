@@ -334,7 +334,7 @@ export async function GET(
 // GET /api/contracts/[id]/signed-pdf?format=csv - Get CSV verification data
 export async function GET_CSV(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   const url = new URL(request.url)
   const format = url.searchParams.get('format')

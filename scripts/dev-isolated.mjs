@@ -103,7 +103,7 @@ const env = {
   NODE_ENV: 'development',
 }
 
-const child = spawn('npx', ['next', 'dev', '-p', String(PORT)], {
+const child = spawn('npx', ['next', 'dev', '--webpack', '-p', String(PORT)], {
   stdio: 'inherit',
   env,
 })
