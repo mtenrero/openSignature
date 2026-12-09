@@ -48,7 +48,7 @@
     "@types/signature_pad": "^4.0.0",
     "@types/stripe": "^8.0.416",
     "auth0": "^5.0.0",
-    "axios": "^1.15.1",
+    "axios": "^1.20.0",
     "axios-retry": "^4.5.0",
     "bcryptjs": "^3.0.2",
     "dayjs": "^1.11.18",
