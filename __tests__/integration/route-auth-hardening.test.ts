@@ -118,7 +118,7 @@ describe('middleware: a syntactic osk_ bearer is never authentication', () => {
       // just hands it back so the middleware logic runs unwrapped.
       const cfg = require('@/lib/auth/config')
       cfg.auth.mockImplementation((fn: any) => fn)
-      middleware = require('@/middleware').default
+      middleware = require('@/proxy').default
     })
   })
   const call = (p: string, headers: Record<string, string> = {}) => {

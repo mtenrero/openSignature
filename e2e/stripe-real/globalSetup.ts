@@ -86,7 +86,7 @@ export default async function globalSetup() {
     DISABLE_SEPA: 'false',
   }
 
-  const server = spawn('npx', ['next', 'dev', '-p', String(PORT)], { cwd: ROOT, env, stdio: 'pipe', detached: true })
+  const server = spawn('npx', ['next', 'dev', '--webpack', '-p', String(PORT)], { cwd: ROOT, env, stdio: 'pipe', detached: true })
   ;(global as any).__STRIPE_E2E_SERVER__ = server
   server.stdout?.on('data', (d) => process.stdout.write(`[next] ${d}`))
   server.stderr?.on('data', (d) => process.stderr.write(`[next] ${d}`))

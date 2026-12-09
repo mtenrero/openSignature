@@ -148,7 +148,7 @@ describe('N4: local-auth bypasses are impossible in production', () => {
     beforeAll(() => {
       jest.isolateModules(() => {
         require('@/lib/auth/config').auth.mockImplementation((fn: any) => fn)
-        middleware = require('@/middleware').default
+        middleware = require('@/proxy').default
       })
     })
     const call = () => { const r: any = withCookie(); r.auth = null; return middleware(r) }
